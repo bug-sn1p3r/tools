@@ -1,3 +1,7 @@
+Script Bash para extraer URLs históricas de un dominio usando la API CDX de
+Internet Archive (Wayback Machine), con el objetivo de recolectar endpoints,
+parámetros y rutas antiguas como punto de partida para reconocimiento web.
+
 chmod +x wayback.sh
 
 # Un solo dominio
