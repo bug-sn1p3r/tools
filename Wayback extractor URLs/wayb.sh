@@ -3,7 +3,7 @@
 # unique domain
 function procesar_dominio {
     dominio="$1"
-    output_dir="/home/wayb"
+    output_dir="~/home/wayb"
     output_file="$output_dir/$dominio.txt"
 
     # directorio de salida si no existe
