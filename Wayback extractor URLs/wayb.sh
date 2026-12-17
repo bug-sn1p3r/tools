@@ -2,21 +2,37 @@
 
 # unique domain
 function procesar_dominio {
-    dominio="$1"
-    output_dir="/home/kali/c0d3s/bash/wayb"
-    output_file="$output_dir/$dominio.txt"
+    local dominio="$1"
+    local output_dir="/home/kali/c0d3s/bash/wayb"
+    local output_file="$output_dir/$dominio.txt"
 
-    # directorio de salida si no existe
     mkdir -p "$output_dir"
 
-    # save results
-    curl -s "https://web.archive.org/cdx/search/cdx?url=*.$dominio&fl=original&collapse=urlkey" -o "$output_file"
+    # HTTP request
+    if curl -sS --compressed \
+        -H "User-Agent: Wayback-URL-Collector/1.0" \
+        -H "Accept: text/plain, application/json, */*;q=0.8" \
+        -H "Accept-Language: en-US,en;q=0.9,es;q=0.8" \
+        -H "Cache-Control: no-cache" \
+        --connect-timeout 15 \
+        --max-time 120 \
+        --retry 3 \
+        --retry-delay 5 \
+        --fail \
+        --get "https://web.archive.org/cdx/search/cdx" \
+        --data-urlencode "url=*.$dominio" \
+        --data-urlencode "fl=original" \
+        --data-urlencode "collapse=urlkey" \
+        -o "$output_file"; then
 
-    # info
-    echo "Done!!"
-    echo "$output_file"
-    echo "count"
-    cat "$output_file" | wc -l
+        echo "[+] Domain: $dominio"
+        echo "[+] Output: $output_file"
+        echo "[+] URLs: $(wc -l < "$output_file")"
+        echo "[+] Done!"
+    else
+        echo "[-] Request failed: $dominio" >&2
+        return 1
+    fi
 }
 
 # parsear
