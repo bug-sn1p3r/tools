@@ -3,7 +3,7 @@
 # unique domain
 function procesar_dominio {
     dominio="$1"
-    output_dir="~/home/wayb"
+    output_dir="/home/kali/c0d3s/bash/wayb"
     output_file="$output_dir/$dominio.txt"
 
     # directorio de salida si no existe
@@ -61,7 +61,9 @@ elif [ "$modo" = "file" ]; then
         echo "El archivo $archivo no existe."
         exit 1
     fi
+
     while IFS= read -r dominio; do
         echo "Procesando $dominio..."
         procesar_dominio "$dominio"
     done < "$archivo"
+fi
